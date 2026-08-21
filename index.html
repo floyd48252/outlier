@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Outlier AI – Train the Next Generation of AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+         :root {
+            --bg: #f7fbfc;
+            --bg-card: #ffffff;
+            --text: #102a35;
+            --text-muted: #58717a;
+            --accent: #087f91;
+            --accent-hover: #056273;
+            --success: #087f91;
+            --border: #d8e8eb;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f7fbfc 0%, #f7fbfc 68%, #fff5f5 100%);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.94);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+        
+        .logo {
+            display: block;
+            width: 118px;
+            height: 48px;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+        
+        .logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.05s ease;
+        }
+        
+        .btn:hover {
+            background: var(--accent-hover);
+            text-decoration: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+        }
+        /* Hero */
+        
+        .hero {
+            position: relative;
+            padding: 80px 0 60px;
+            text-align: center;
+            background-image: linear-gradient(rgba(247, 251, 252, 0.78), rgba(255, 245, 245, 0.78)), url("image.jpeg");
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 24px;
+            font-size: 1.05rem;
+        }
+        
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 28px;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            min-width: 160px;
+            text-align: center;
+        }
+        
+        .stat-card strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .stat-card span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        /* Sections */
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 750px;
+        }
+        /* Tasks grid */
+        
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .task-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        
+        .task-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+        
+        .task-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rate {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        .task-card .btn {
+            width: 100%;
+            text-align: center;
+            margin-top: 8px;
+        }
+        /* How it works */
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        
+        .step-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+        
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Testimonials */
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        .testimonial-card blockquote {
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+        
+        .testimonial-card cite {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: normal;
+        }
+        /* FAQ */
+        
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .faq-item h3 {
+            font-size: 1.02rem;
+            margin-bottom: 8px;
+        }
+        
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Footer */
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 14px;
+        }
+        
+        .account-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .account-name {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .account-only {
+            display: none;
+        }
+        
+        body.is-authenticated .account-only {
+            display: block;
+        }
+        
+        body.is-authenticated .guest-only {
+            display: none;
+        }
+        
+        .dashboard {
+            border-top: 1px solid var(--border);
+            background: #edf7f8;
+        }
+        
+        .dashboard-header,
+        .balance-row,
+        .payments-toolbar,
+        .payment-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .balance-row {
+            align-items: stretch;
+            margin-top: 24px;
+        }
+        
+        .balance-card {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .balance-card span,
+        .payment-row small {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        
+        .balance-card strong {
+            display: block;
+            font-size: 2rem;
+            margin: 6px 0 4px;
+        }
+        
+        .payments-list {
+            margin-top: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .payment-row {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .payment-row:last-child {
+            border-bottom: 0;
+        }
+        
+        .payment-amount {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(16, 42, 53, 0.62);
+        }
+        
+        .modal-backdrop.is-open {
+            display: flex;
+        }
+        
+        .modal {
+            width: min(100%, 440px);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            position: relative;
+        }
+        
+        .modal h2 {
+            margin-bottom: 6px;
+        }
+        
+        .modal-copy {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .modal label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 14px 0 6px;
+        }
+        
+        .modal input,
+        .modal select {
+            width: 100%;
+            padding: 11px 12px;
+            color: var(--text);
+            background: #f7fbfc;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: inherit;
+        }
+        
+        .modal .btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: none;
+            color: var(--text-muted);
+            border: 0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-switch {
+            border: 0;
+            background: none;
+            color: var(--accent);
+            cursor: pointer;
+            font: inherit;
+            margin-top: 14px;
+        }
+        
+        .form-message {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+        
+        .project-page {
+            display: none;
+            min-height: calc(100vh - 82px);
+            background: #edf7f8;
+        }
+        
+        .project-page.is-active {
+            display: block;
+        }
+        
+        body.project-mode main>section:not(.project-page) {
+            display: none;
+        }
+        
+        .workspace-topbar,
+        .workspace-meta,
+        .workspace-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .workspace-topbar {
+            margin-bottom: 28px;
+        }
+        
+        .workspace-label {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        
+        .workspace-card {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 18px 45px rgba(16, 42, 53, 0.08);
+        }
+        
+        .workspace-card h1 {
+            margin: 8px 0 12px;
+            font-size: 2rem;
+        }
+        
+        .workspace-card p {
+            color: var(--text-muted);
+        }
+        
+        .workspace-prompt {
+            margin: 26px 0 18px;
+            padding: 20px;
+            background: #f7fbfc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 1.08rem;
+            font-weight: 650;
+        }
+        
+        .workspace-card textarea {
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            padding: 14px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font: inherit;
+        }
+        
+        .workspace-meta {
+            margin: 18px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .workspace-actions {
+            justify-content: flex-end;
+            margin-top: 18px;
+        }
+        
+        .task-feedback {
+            min-height: 24px;
+            margin-top: 14px;
+            color: var(--success);
+            font-weight: 650;
+        }
+        
+        .annotation-media {
+            margin: 22px 0 18px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #102a35;
+        }
+        
+        .annotation-image,
+        .annotation-video {
+            display: block;
+            width: 100%;
+            max-height: 330px;
+            object-fit: contain;
+        }
+        
+        .annotation-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .annotation-controls label {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 650;
+        }
+        
+        .annotation-controls input,
+        .annotation-controls select {
+            width: 100%;
+            margin-top: 5px;
+            padding: 9px 10px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: inherit;
+        }
+        
+        @media (max-width: 700px) {
+            .workspace-topbar,
+            .workspace-meta,
+            .workspace-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .workspace-card {
+                padding: 22px;
+            }
+            .annotation-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .balance-row,
+            .dashboard-header,
+            .payments-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .account-name {
+                display: none;
+            }
+            .payment-row {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a class="logo" href="#" aria-label="Outlier home">
+                <img class="logo-image" src="image.jpeg" alt="Outlier" />
+            </a>
+            <nav class="nav-links">
+                <a href="#tasks">Tasks</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="account-actions">
+                <span class="account-name account-only" id="accountName"></span>
+                <a href="#payments" class="btn btn-outline account-only">Payments</a>
+                <button class="btn btn-outline account-only" id="signOutButton" type="button">Sign out</button>
+                <button class="btn guest-only" data-auth-action="open" type="button">Sign in</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <h1>Become the expert that AI learns from</h1>
+                <p>
+                    Join thousands of MA/PhD holders, graduates, and domain experts working as AI trainers. Work flexibly from anywhere, on real projects that shape the next generation of AI.
+                </p>
+                <div>
+                    <a href="#tasks" class="btn">Browse Available Tasks</a>
+                    <a href="#how-it-works" class="btn btn-outline" style="margin-left: 10px;">How it works</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <strong>700K+</strong>
+                        <span>Experts onboarded</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>$500M+</strong>
+                        <span>Paid to experts</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>50+</strong>
+                        <span>Countries</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>4.1/5</strong>
+                        <span>Trustpilot rating</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Tasks -->
+        <section id="tasks">
+            <div class="container">
+                <h2 class="section-title">Available Tasks</h2>
+                <p class="section-subtitle">
+                    Work on real AI training tasks across coding, STEM, languages, and more. Choose projects that match your expertise and availability.
+                </p>
+
+                <div class="tasks-grid">
+                    <!-- Project Aether -->
+                    <div class="task-card">
+                        <h3>Project Aether – AI Reasoning Trainer</h3>
+                        <p>
+                            Create challenging prompts, grade model outputs, and design rubrics to improve reasoning in large language models. Ideal for experts in math, CS, physics, or quantitative fields.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$17.00 / hr</span>
+                            <span>Remote • Flexible</span>
+                        </div>
+                        <button class="btn task-action" data-start-project type="button">Start on Project Aether</button>
+                    </div>
+
+                    <!-- Example task 2 -->
+                    <div class="task-card">
+                        <h3>Code Quality Evaluator</h3>
+                        <p>
+                            Review and rank AI-generated code snippets, write test cases, and provide detailed feedback to improve code correctness and style across multiple languages.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$15–$22 / hr</span>
+                            <span>Remote • Flexible</span>
+                        </div>
+                        <button class="btn task-action" type="button">Apply for This Task</button>
+                    </div>
+
+                    <!-- Example task 3 -->
+                    <div class="task-card">
+                        <h3>Language & Localization Expert</h3>
+                        <p>
+                            Write and evaluate prompts in your native language, check translations, and ensure cultural nuance and correctness in AI responses.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$14–$20 / hr</span>
+                            <span>Remote • Flexible</span>
+                        </div>
+                        <button class="btn task-action" type="button">Apply for This Task</button>
+                    </div>
+
+                    <!-- Example task 4 -->
+                    <div class="task-card">
+                        <h3>STEM Problem Writer</h3>
+                        <p>
+                            Design university-level problems and solutions in math, physics, chemistry, or biology to stress-test and improve AI models’ STEM capabilities.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$16–$25 / hr</span>
+                            <span>Remote • Flexible</span>
+                        </div>
+                        <button class="btn task-action" type="button">Apply for This Task</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-aether" class="project-page">
+            <div class="container">
+                <div class="workspace-topbar">
+                    <div>
+                        <span class="workspace-label">Project workspace</span>
+                        <h2 class="section-title">Project Aether</h2>
+                    </div>
+                    <a class="btn btn-outline" href="#tasks">Back to tasks</a>
+                </div>
+
+                <div class="workspace-card">
+                    <div class="workspace-meta">
+                        <span id="workspaceTaskType">AI reasoning task</span>
+                        <span>Task <strong id="workspaceTaskNumber">1</strong> · $17.00/hr</span>
+                    </div>
+                    <h1 id="workspaceTaskTitle">Write a clear explanation</h1>
+                    <p>Read the prompt, complete the task in your own words, and submit your response for review.</p>
+                    <div class="workspace-prompt" id="workspacePrompt"></div>
+                    <div id="workspaceMedia"></div>
+                    <form id="workspaceForm">
+                        <label for="workspaceResponse">Your response</label>
+                        <textarea id="workspaceResponse" required placeholder="Write your response here..."></textarea>
+                        <div class="workspace-actions">
+                            <button class="btn" type="submit">Submit and get next task</button>
+                        </div>
+                    </form>
+                    <p class="task-feedback" id="taskFeedback" role="status"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account payments -->
+        <section id="payments" class="dashboard account-only">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2 class="section-title">Payments</h2>
+                        <p class="section-subtitle">Track payments received from completed tasks and withdraw your available funds.</p>
+                    </div>
+                    <button class="btn" id="withdrawButton" type="button">Withdraw funds</button>
+                </div>
+                <div class="balance-row">
+                    <div class="balance-card"><span>Available to withdraw</span><strong id="availableBalance">$248.50</strong><span>Ready for your next payout</span></div>
+                    <div class="balance-card"><span>Total earned</span><strong>$1,426.75</strong><span>Since joining Outlier</span></div>
+                    <div class="balance-card"><span>Next payout</span><strong>Friday</strong><span>Automatic payout enabled</span></div>
+                </div>
+                <div class="payments-list" id="paymentsList">
+                    <div class="payment-row">
+                        <div><strong>Project Aether</strong><small>Payment received · Aug 18, 2026</small></div><span class="payment-amount">+$136.00</span></div>
+                    <div class="payment-row">
+                        <div><strong>Code Quality Evaluator</strong><small>Payment received · Aug 11, 2026</small></div><span class="payment-amount">+$72.50</span></div>
+                    <div class="payment-row">
+                        <div><strong>Language & Localization</strong><small>Payment received · Aug 04, 2026</small></div><span class="payment-amount">+$40.00</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How it works</h2>
+                <p class="section-subtitle">
+                    Start earning in four simple steps. No prior AI experience required—just deep expertise in your field and strong communication skills.
+                </p>
+
+                <div class="steps">
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <h3>Create your profile</h3>
+                        <p>Sign up and tell us about your background, skills, and areas of expertise.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <h3>Import & review skills</h3>
+                        <p>Connect your resume/LinkedIn and confirm your strongest domains for matching.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <h3>Verify your identity</h3>
+                        <p>Complete a quick ID check to join a trusted community of experts.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">04</span>
+                        <h3>Verify skills & start earning</h3>
+                        <p>Pass short skill screenings, get matched to projects like Aether, and start working.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Outlier experts growing their careers in tech & AI</h2>
+                <p class="section-subtitle">
+                    Real stories from people using Outlier to gain AI experience, earn extra income, and keep full control of their schedule.
+                </p>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “Outlier is life changing for me. I have a lot more peace and I can work from anywhere whenever I want. I now have time for myself and hobbies without being tired.”
+                        </blockquote>
+                        <cite>— Enzo D., Language Specialist, Netherlands</cite>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “The work itself is fun. Every time you see a task, you learn something new. I just learned some cool Swiss recipes for apple fritters.”
+                        </blockquote>
+                        <cite>— Daliah B., Language Specialist, Germany</cite>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “I’ve worked on other platforms, but there is absolutely no support available. At Outlier, you’re really getting into an online community.”
+                        </blockquote>
+                        <cite>— Scott O., Generalist</cite>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “I view Outlier as a great opportunity to work flexibly, improve my skills, and earn more money at my own pace.”
+                        </blockquote>
+                        <cite>— Vaibhav, Coding Expert</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="container">
+                <h2 class="section-title">FAQs</h2>
+                <p class="section-subtitle">
+                    Common questions about qualifications, onboarding, project length, and flexibility.
+                </p>
+
+                <div class="faq-item">
+                    <h3>What qualifications do I need?</h3>
+                    <p>
+                        We look for domain expertise across many fields. Minimum qualifications typically require undergraduate-level expertise. Preferred: graduate students, master’s, or PhD holders in the relevant domain. Strong English communication skills are important.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What does the onboarding process look like?</h3>
+                    <p>
+                        Onboarding takes ~30–90 minutes: create your account, select expertise areas, complete skill screenings, and verify your identity. After general onboarding, you’ll do project-specific onboarding (varies by project).
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How long do projects last?</h3>
+                    <p>
+                        Project lengths vary based on customer needs. Once you finish a project, you can join additional ones. Many experts work across multiple projects over time.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How much time should I expect to contribute?</h3>
+                    <p>
+                        You choose when, where, and how much you work. Earnings are based on the hours you contribute each week, with no minimum hour requirements.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What do I need to apply?</h3>
+                    <p>
+                        A valid ID and mobile phone from your country of residence, a current resume highlighting your expertise, and a LinkedIn profile showing your education and work experience.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply CTA -->
+        <section id="apply">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title">Start earning as an AI trainer</h2>
+                <p class="section-subtitle" style="margin: 0 auto 20px;">
+                    Create your profile, get matched to projects like Project Aether ($17/hr), and start working on your own schedule.
+                </p>
+                <a href="#" class="btn">Create Your Profile</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-row">
+                <div>© 2026 Smart Ecosystems. All rights reserved.</div>
+                <div>
+                    <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="modal">
+            <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+            <h2 id="authTitle">Sign in to Outlier</h2>
+            <p class="modal-copy" id="authCopy">Access available tasks and manage your expert payments.</p>
+            <form id="authForm">
+                <label for="authEmail">Email address</label>
+                <input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+                <label for="authPassword">Password</label>
+                <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" />
+                <button class="btn" id="authSubmit" type="submit">Sign in</button>
+            </form>
+            <button class="form-switch" id="authModeButton" type="button">New here? Create an account</button>
+            <p class="form-message" id="authMessage" role="status"></p>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
+        <div class="modal">
+            <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+            <h2 id="withdrawTitle">Withdraw your funds</h2>
+            <p class="modal-copy">Available balance: <strong id="withdrawBalance">$248.50</strong></p>
+            <form id="withdrawForm">
+                <label for="withdrawAmount">Amount</label>
+                <input id="withdrawAmount" type="number" min="10" max="248.50" step="0.01" value="248.50" required />
+                <label for="withdrawMethod">Payout method</label>
+                <select id="withdrawMethod"><option>PayPal</option><option>Bank transfer</option><option>Payoneer</option></select>
+                <button class="btn" type="submit">Request withdrawal</button>
+            </form>
+            <p class="form-message" id="withdrawMessage" role="status"></p>
+        </div>
+    </div>
+
+    <script>
+        const authModal = document.getElementById('authModal');
+        const withdrawModal = document.getElementById('withdrawModal');
+        const authForm = document.getElementById('authForm');
+        const authModeButton = document.getElementById('authModeButton');
+        const authMessage = document.getElementById('authMessage');
+        let isCreateMode = false;
+        let availableBalance = 248.50;
+        let workspaceTaskNumber = 1;
+        const workspaceTasks = [{
+            type: 'AI reasoning task',
+            title: 'Write a clear explanation',
+            prompt: 'Explain why breaking a complex problem into smaller steps can make it easier to solve. Use a simple example.'
+        }, {
+            type: 'Response quality task',
+            title: 'Improve this response',
+            prompt: 'Rewrite this sentence to be clearer and more helpful: "The result is affected by the thing that happens before it."'
+        }, {
+            type: 'Reasoning task',
+            title: 'Check the conclusion',
+            prompt: 'A student says: "All squares are rectangles, so all rectangles must be squares." Explain the mistake in one or two sentences.'
+        }, {
+            type: 'Writing task',
+            title: 'Create a useful example',
+            prompt: 'Give one everyday example that shows the difference between an observation and an opinion.'
+        }, {
+            type: 'Image annotation task',
+            title: 'Describe the visual asset',
+            prompt: 'Review the image, identify the main visual elements, and explain what makes the design easy to recognize.',
+            kind: 'image',
+            media: 'image.jpeg'
+        }, {
+            type: 'Video annotation task',
+            title: 'Label the important moment',
+            prompt: 'Watch the clip, record the moment where the main action begins, and describe what happens in that moment.',
+            kind: 'video',
+            media: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+        }, {
+            type: 'Image annotation task',
+            title: 'Check image quality',
+            prompt: 'Inspect the image and note whether the subject is clear, centered, and free from distracting artifacts.',
+            kind: 'image',
+            media: 'logo.jpeg'
+        }];
+
+        const additionalImageTasks = [
+            'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80',
+            'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80',
+            'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80',
+            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=80',
+            'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&q=80',
+            'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=80',
+            'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=1200&q=80',
+            'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80',
+            'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1200&q=80',
+            'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=80',
+            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80',
+            'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=80',
+            'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&q=80',
+            'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=80',
+            'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80',
+            'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80',
+            'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80',
+            'https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=1200&q=80',
+            'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80',
+            'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80',
+            'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=1200&q=80',
+            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80'
+        ].map((media, index) => ({
+            type: 'Image annotation task',
+            title: 'Annotate image ' + (index + 1),
+            prompt: 'Inspect this image and identify the main subject, its position, and any quality issue that could affect an AI model.',
+            kind: 'image',
+            media
+        }));
+
+        const additionalVideoTasks = [
+            'BigBuckBunny.mp4',
+            'ElephantsDream.mp4',
+            'ForBiggerBlazes.mp4',
+            'ForBiggerEscapes.mp4',
+            'ForBiggerFun.mp4',
+            'ForBiggerJoyrides.mp4',
+            'ForBiggerMeltdowns.mp4',
+            'ForBiggerMob.mp4',
+            'ForBiggerScapes.mp4',
+            'ForBiggerSurprises.mp4',
+            'ForBiggerSymphony.mp4',
+            'ForBiggerThings.mp4',
+            'ForBiggerTravel.mp4',
+            'Sintel.mp4',
+            'SubaruOutbackOnStreetAndDirt.mp4',
+            'TearsOfSteel.mp4',
+            'VolkswagenGTIReview.mp4',
+            'WeAreGoingOnBullrun.mp4',
+            'WhatCarCanYouGetForAGrand.mp4',
+            'https://media.w3.org/2010/05/sintel/trailer.mp4',
+            'https://media.w3.org/2010/05/bunny/trailer.mp4',
+            'https://media.w3.org/2010/05/video/movie_300.mp4'
+        ].map((media, index) => ({
+            type: 'Video annotation task',
+            title: 'Annotate video ' + (index + 1),
+            prompt: 'Watch this clip and mark the timestamp where the main action changes. Describe the action and rate your confidence.',
+            kind: 'video',
+            media: media.startsWith('http') ? media : 'https://storage.googleapis.com/gtv-videos-bucket/sample/' + media
+        }));
+
+        workspaceTasks.push(...additionalImageTasks, ...additionalVideoTasks);
+
+        function openModal(modal) {
+            modal.classList.add('is-open');
+            const firstInput = modal.querySelector('input');
+            if (firstInput) firstInput.focus();
+        }
+
+        function closeModals() {
+            authModal.classList.remove('is-open');
+            withdrawModal.classList.remove('is-open');
+        }
+
+        function updateAccount() {
+            const email = localStorage.getItem('outlierAccount');
+            document.body.classList.toggle('is-authenticated', Boolean(email));
+            document.getElementById('accountName').textContent = email || '';
+        }
+
+        document.querySelectorAll('[data-auth-action="open"]').forEach((button) => button.addEventListener('click', () => openModal(authModal)));
+        document.querySelectorAll('[data-close-modal]').forEach((button) => button.addEventListener('click', closeModals));
+        document.querySelectorAll('.modal-backdrop').forEach((modal) => modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModals();
+        }));
+        document.getElementById('signOutButton').addEventListener('click', () => {
+            localStorage.removeItem('outlierAccount');
+            updateAccount();
+            window.location.hash = 'tasks';
+        });
+        authModeButton.addEventListener('click', () => {
+            isCreateMode = !isCreateMode;
+            document.getElementById('authTitle').textContent = isCreateMode ? 'Create your expert account' : 'Sign in to Outlier';
+            document.getElementById('authSubmit').textContent = isCreateMode ? 'Create account' : 'Sign in';
+            authModeButton.textContent = isCreateMode ? 'Already have an account? Sign in' : 'New here? Create an account';
+            authMessage.textContent = '';
+        });
+        authForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const email = new FormData(authForm).get('email');
+            localStorage.setItem('outlierAccount', email);
+            updateAccount();
+            closeModals();
+            window.location.hash = 'tasks';
+        });
+
+        function renderWorkspaceTask() {
+            const task = workspaceTasks[(workspaceTaskNumber - 1) % workspaceTasks.length];
+            document.getElementById('workspaceTaskType').textContent = task.type;
+            document.getElementById('workspaceTaskNumber').textContent = workspaceTaskNumber;
+            document.getElementById('workspaceTaskTitle').textContent = task.title;
+            document.getElementById('workspacePrompt').textContent = task.prompt;
+            const workspaceMedia = document.getElementById('workspaceMedia');
+            if (task.kind === 'image') {
+                workspaceMedia.innerHTML = '<div class="annotation-media"><img class="annotation-image" src="' + task.media + '" alt="Task image to annotate" /></div><div class="annotation-controls"><label>Subject label<select><option>Logo or text</option><option>Abstract shape</option><option>Background</option><option>Other</option></select></label><label>Quality<input type="text" placeholder="e.g. clear and centered" /></label><label>Region<input type="text" placeholder="e.g. center" /></label></div>';
+            } else if (task.kind === 'video') {
+                workspaceMedia.innerHTML = '<div class="annotation-media"><video class="annotation-video" controls preload="metadata"><source src="' + task.media + '" type="video/mp4" />Your browser does not support video playback.</video></div><div class="annotation-controls"><label>Timestamp<input type="text" placeholder="e.g. 00:04" required /></label><label>Action<select><option>Movement begins</option><option>Object appears</option><option>Scene changes</option><option>Other</option></select></label><label>Confidence<input type="text" placeholder="e.g. high" /></label></div>';
+            } else {
+                workspaceMedia.innerHTML = '';
+            }
+            document.getElementById('workspaceResponse').value = '';
+            document.getElementById('taskFeedback').textContent = '';
+        }
+
+        function updateRoute() {
+            const isProjectPage = window.location.hash === '#project-aether';
+            if (isProjectPage && !localStorage.getItem('outlierAccount')) {
+                window.location.hash = 'tasks';
+                openModal(authModal);
+                return;
+            }
+            document.body.classList.toggle('project-mode', isProjectPage);
+            document.getElementById('project-aether').classList.toggle('is-active', isProjectPage);
+            if (isProjectPage) renderWorkspaceTask();
+        }
+
+        document.querySelectorAll('.task-action').forEach((button) => button.addEventListener('click', () => {
+            if (!localStorage.getItem('outlierAccount')) {
+                openModal(authModal);
+                return;
+            }
+            if (button.hasAttribute('data-start-project')) {
+                workspaceTaskNumber = 1;
+                window.location.hash = 'project-aether';
+                return;
+            }
+            button.textContent = 'Task opened';
+            button.disabled = true;
+        }));
+        document.getElementById('workspaceForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            workspaceTaskNumber += 1;
+            document.getElementById('taskFeedback').textContent = 'Submitted. Loading your next task...';
+            window.setTimeout(renderWorkspaceTask, 350);
+        });
+        document.getElementById('withdrawButton').addEventListener('click', () => {
+            document.getElementById('withdrawBalance').textContent = '$' + availableBalance.toFixed(2);
+            openModal(withdrawModal);
+        });
+        document.getElementById('withdrawForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const amount = Number(document.getElementById('withdrawAmount').value);
+            if (amount < 10 || amount > availableBalance) {
+                document.getElementById('withdrawMessage').textContent = 'Enter an amount between $10 and your available balance.';
+                return;
+            }
+            availableBalance -= amount;
+            document.getElementById('availableBalance').textContent = '$' + availableBalance.toFixed(2);
+            document.getElementById('withdrawBalance').textContent = '$' + availableBalance.toFixed(2);
+            document.getElementById('withdrawMessage').textContent = 'Withdrawal requested successfully.';
+            event.target.querySelector('button').disabled = true;
+        });
+        window.addEventListener('hashchange', updateRoute);
+        updateAccount();
+        updateRoute();
+    </script>
+</body>
+
+</html>
